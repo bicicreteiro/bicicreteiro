@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EQUIPE VGA | Desenvolvimento de Aplicativos e Tecnologia da Informação</title>
+  <meta name="description" content="EQUIPE VGA — especialistas em desenvolvimento de aplicativos iOS e Android, consultoria em tecnologia e design de interface.">
+  <meta name="theme-color" content="#0b1324">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-900: #0b1324;
+      --navy-800: #111c33;
+      --navy-700: #1a2847;
+      --blue-500: #2f6bff;
+      --blue-400: #5b8cff;
+      --space-500: #6b7280;
+      --space-300: #a3aab8;
+      --space-100: #e6e9ef;
+      --white: #ffffff;
+      --bg-soft: #f5f7fb;
+      --radius: 16px;
+      --max: 1160px;
+      --shadow: 0 10px 30px rgba(11, 19, 36, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+    body {
+      font-family: 'Inter', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: var(--navy-900);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 104px 0; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-500);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head { max-width: 640px; margin-bottom: 56px; }
+    .section-head p { color: var(--space-500); margin-top: 16px; font-size: 1.05rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary { background: var(--blue-500); color: var(--white); box-shadow: 0 8px 24px rgba(47, 107, 255, 0.35); }
+    .btn-primary:hover { background: var(--blue-400); transform: translateY(-2px); }
+    .btn-ghost { color: var(--white); border: 1px solid rgba(255,255,255,0.22); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+    /* ---------- Header ---------- */
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(11, 19, 36, 0.85);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+
+    .logo { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; letter-spacing: 0.04em; font-size: 1.1rem; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue-500), #7aa2ff);
+      font-size: 0.8rem; font-weight: 800;
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--space-300); font-weight: 500; font-size: 0.95rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+
+    #menu-toggle { display: none; }
+    .menu-btn { display: none; cursor: pointer; width: 40px; height: 40px; position: relative; }
+    .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+      position: absolute; left: 9px; width: 22px; height: 2px; background: var(--white);
+      border-radius: 2px; transition: transform .25s ease, opacity .25s ease; content: '';
+    }
+    .menu-btn span { top: 19px; }
+    .menu-btn span::before { left: 0; top: -7px; }
+    .menu-btn span::after { left: 0; top: 7px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 100px;
+      background:
+        radial-gradient(900px 500px at 85% 20%, rgba(47,107,255,0.28), transparent 60%),
+        radial-gradient(700px 400px at 10% 90%, rgba(91,140,255,0.14), transparent 60%),
+        var(--navy-900);
+      color: var(--white);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--space-300); font-size: 0.85rem; font-weight: 500; margin-bottom: 28px;
+    }
+    .badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,0.18); }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.4vw, 4rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #7aa2ff, var(--blue-500));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--space-300); font-size: 1.15rem; max-width: 540px; margin-bottom: 40px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .stats { display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap; }
+    .stats strong { display: block; font-size: 1.6rem; font-weight: 700; color: var(--white); }
+    .stats span { color: var(--space-300); font-size: 0.9rem; }
+
+    /* Phone mockup */
+    .device-wrap { display: flex; justify-content: center; }
+    .device {
+      width: 270px; height: 550px; border-radius: 44px; padding: 12px;
+      background: linear-gradient(160deg, #2a3550, #0f172a);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.08);
+      transform: rotate(-4deg);
+    }
+    .screen {
+      position: relative; height: 100%; border-radius: 34px; overflow: hidden;
+      background: linear-gradient(180deg, #f5f7fb, #e8edf7);
+      padding: 46px 18px 18px; color: var(--navy-900);
+    }
+    .notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; border-radius: 14px; background: #0b1324; }
+    .screen-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; }
+    .card-mini { background: var(--white); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(11,19,36,0.06); }
+    .card-mini.accent { background: linear-gradient(135deg, var(--blue-500), #6c95ff); color: var(--white); }
+    .card-mini small { display: block; font-size: 0.7rem; opacity: 0.75; }
+    .card-mini b { font-size: 1.25rem; }
+    .bar { height: 8px; border-radius: 6px; background: var(--space-100); margin-top: 10px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 72%; background: var(--blue-500); border-radius: 6px; }
+    .row-mini { display: flex; gap: 10px; }
+    .row-mini .card-mini { flex: 1; }
+    .line { height: 8px; border-radius: 6px; background: var(--space-100); margin-top: 8px; }
+    .line.short { width: 60%; }
+
+    /* ---------- Sobre ---------- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-text p { color: var(--space-500); font-size: 1.08rem; margin-top: 20px; }
+    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .pillar {
+      padding: 26px; border-radius: var(--radius);
+      background: var(--bg-soft); border: 1px solid var(--space-100);
+    }
+    .pillar h3 { font-size: 1.05rem; font-weight: 600; margin: 14px 0 6px; }
+    .pillar p { color: var(--space-500); font-size: 0.92rem; }
+    .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: rgba(47,107,255,0.1); color: var(--blue-500);
+    }
+    .icon svg { width: 22px; height: 22px; }
+
+    .platforms { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .chip { padding: 8px 16px; border-radius: 999px; background: var(--navy-900); color: var(--white); font-size: 0.85rem; font-weight: 500; }
+    .chip.light { background: var(--space-100); color: var(--navy-800); }
+
+    /* ---------- Portfólio / Serviços ---------- */
+    #portfolio { background: var(--bg-soft); }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service {
+      position: relative; padding: 36px 32px; border-radius: 20px;
+      background: var(--white); border: 1px solid var(--space-100);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .service:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(47,107,255,0.3); }
+    .service .num { position: absolute; top: 28px; right: 30px; font-size: 0.85rem; font-weight: 600; color: var(--space-300); }
+    .service h3 { font-size: 1.25rem; font-weight: 700; margin: 22px 0 10px; letter-spacing: -0.01em; }
+    .service p { color: var(--space-500); font-size: 0.97rem; }
+    .service ul { list-style: none; margin-top: 20px; display: grid; gap: 8px; }
+    .service li { font-size: 0.9rem; color: var(--navy-700); padding-left: 22px; position: relative; }
+    .service li::before {
+      content: ''; position: absolute; left: 0; top: 8px; width: 10px; height: 6px;
+      border-left: 2px solid var(--blue-500); border-bottom: 2px solid var(--blue-500);
+      transform: rotate(-45deg);
+    }
+
+    /* ---------- Contato ---------- */
+    .contact-box {
+      position: relative; overflow: hidden;
+      border-radius: 28px; padding: 72px 56px; text-align: center;
+      background:
+        radial-gradient(600px 300px at 50% 0%, rgba(47,107,255,0.35), transparent 70%),
+        var(--navy-900);
+      color: var(--white);
+    }
+    .contact-box h2 { max-width: 640px; margin: 0 auto; }
+    .contact-box p { color: var(--space-300); max-width: 520px; margin: 18px auto 36px; font-size: 1.05rem; }
+    .email-link {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 18px 32px; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      font-size: clamp(1rem, 2.6vw, 1.25rem); font-weight: 600;
+      transition: background .2s, border-color .2s;
+      overflow-wrap: anywhere;
+    }
+    .email-link:hover { background: rgba(47,107,255,0.25); border-color: var(--blue-400); }
+    .email-link svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--blue-400); }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--navy-900); color: var(--space-300); padding: 56px 0 40px; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+      padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.92rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    .legal { padding-top: 32px; text-align: center; display: grid; gap: 6px; }
+    .legal p { font-size: 0.95rem; color: var(--space-100); }
+    .legal .company { font-weight: 600; color: var(--white); letter-spacing: 0.01em; }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 56px; }
+      .device-wrap { order: 2; }
+      .services { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      section { padding: 80px 0; }
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute; top: 72px; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: var(--navy-900);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        max-height: 0; overflow: hidden; transition: max-height .3s ease;
+      }
+      .nav-links a { display: block; padding: 16px 24px; font-size: 1rem; }
+      #menu-toggle:checked ~ .nav-links { max-height: 300px; }
+      #menu-toggle:checked + .menu-btn span { background: transparent; }
+      #menu-toggle:checked + .menu-btn span::before { transform: translateY(7px) rotate(45deg); }
+      #menu-toggle:checked + .menu-btn span::after { transform: translateY(-7px) rotate(-45deg); }
+
+      .hero { min-height: auto; padding: 130px 0 80px; }
+      .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+      .stats { gap: 28px; }
+      .device { width: 230px; height: 470px; }
+      .services, .pillars { grid-template-columns: 1fr; }
+      .contact-box { padding: 56px 20px; border-radius: 22px; }
+      .email-link { padding: 14px 16px; gap: 10px; font-size: 0.95rem; }
+      .footer-top { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navegação -->
+  <header>
+    <nav class="container nav" aria-label="Navegação principal">
+      <a href="#inicio" class="logo" aria-label="EQUIPE VGA — Início">
+        <span class="logo-mark">VGA</span>
+        EQUIPE VGA
+      </a>
+      <input type="checkbox" id="menu-toggle" aria-hidden="true">
+      <label for="menu-toggle" class="menu-btn" aria-label="Abrir menu"><span></span></label>
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Desenvolvimento iOS &amp; Android</span>
+          <h1>Soluções digitais e <em>aplicativos móveis</em> de alta performance.</h1>
+          <p>Transformamos ideias em produtos digitais rápidos, seguros e prontos para escalar — do conceito à publicação na App Store e no Google Play.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary">Fale com a gente
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#portfolio" class="btn btn-ghost">Nossos serviços</a>
+          </div>
+          <div class="stats">
+            <div><strong>iOS + Android</strong><span>Ecossistema completo</span></div>
+            <div><strong>100%</strong><span>Foco em qualidade</span></div>
+            <div><strong>Ponta a ponta</strong><span>Da ideia à loja</span></div>
+          </div>
+        </div>
+
+        <div class="device-wrap" aria-hidden="true">
+          <div class="device">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="screen-title">Painel</div>
+              <div class="card-mini accent">
+                <small>Usuários ativos</small>
+                <b>24.580</b>
+              </div>
+              <div class="row-mini">
+                <div class="card-mini"><small>Estabilidade</small><b>99,9%</b></div>
+                <div class="card-mini"><small>Nota</small><b>4,9★</b></div>
+              </div>
+              <div class="card-mini">
+                <small>Próxima versão</small>
+                <div class="bar"><i></i></div>
+              </div>
+              <div class="card-mini">
+                <div class="line"></div>
+                <div class="line short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-text">
+          <span class="eyebrow">Sobre nós</span>
+          <h2>Especialistas no ecossistema iOS e Android.</h2>
+          <p>A EQUIPE VGA é uma empresa de desenvolvimento de aplicativos móveis e tecnologia da informação. Nosso foco é transformar ideias em aplicativos estáveis, seguros e escaláveis, combinando engenharia sólida, design cuidadoso e as melhores práticas de cada plataforma.</p>
+          <p>Acompanhamos cada projeto de perto — do planejamento à publicação e evolução contínua — para que o seu produto cresça com confiança.</p>
+          <div class="platforms">
+            <span class="chip">iOS · Swift</span>
+            <span class="chip">Android · Kotlin</span>
+            <span class="chip light">Flutter</span>
+            <span class="chip light">Cloud &amp; APIs</span>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <h3>Estabilidade</h3>
+            <p>Apps testados e monitorados para funcionar sem falhas.</p>
+          </div>
+          <div class="pillar">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Segurança</h3>
+            <p>Proteção de dados e privacidade desde a arquitetura.</p>
+          </div>
+          <div class="pillar">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></div>
+            <h3>Escalabilidade</h3>
+            <p>Bases preparadas para crescer junto com o seu negócio.</p>
+          </div>
+          <div class="pillar">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <h3>Performance</h3>
+            <p>Interfaces fluidas e respostas rápidas em qualquer aparelho.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfólio / Serviços -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Portfólio &amp; Serviços</span>
+          <h2>O que fazemos de melhor.</h2>
+          <p>Soluções completas para tirar o seu projeto do papel e mantê-lo evoluindo com qualidade.</p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <span class="num">01</span>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+            <h3>Desenvolvimento Nativo</h3>
+            <p>Aplicativos iOS e Android construídos com as tecnologias oficiais de cada plataforma, garantindo máxima performance.</p>
+            <ul>
+              <li>Swift / SwiftUI e Kotlin</li>
+              <li>Publicação na App Store e Google Play</li>
+              <li>Manutenção e novas versões</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <span class="num">02</span>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <h3>Consultoria Tech</h3>
+            <p>Orientação estratégica para escolher a arquitetura, as ferramentas e o caminho certo para o seu produto digital.</p>
+            <ul>
+              <li>Arquitetura de software</li>
+              <li>Integrações, APIs e nuvem</li>
+              <li>Revisão de código e segurança</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <span class="num">03</span>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+            <h3>Design de Interface</h3>
+            <p>Interfaces modernas, acessíveis e intuitivas, seguindo as diretrizes da Apple e do Material Design.</p>
+            <ul>
+              <li>UI/UX e prototipação</li>
+              <li>Design systems</li>
+              <li>Testes de usabilidade</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+      <div class="container">
+        <div class="contact-box">
+          <span class="eyebrow">Contato</span>
+          <h2>Vamos tirar o seu aplicativo do papel?</h2>
+          <p>Conte a sua ideia para a nossa equipe. Respondemos com agilidade e sem compromisso.</p>
+          <a href="mailto:contato@equipevga.com.br" class="email-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+            contato@equipevga.com.br
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="#inicio" class="logo"><span class="logo-mark">VGA</span>EQUIPE VGA</a>
+        <ul class="footer-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="legal">
+        <p class="company">© 2026 ANDERSON VIEIRA GOMES LOPES TECNOLOGIA DA INFORMACAO LTDA - ME</p>
+        <p>CNPJ: 35.311.310/0001-01</p>
+        <p>Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
