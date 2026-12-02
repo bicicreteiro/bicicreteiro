@@ -55,9 +55,10 @@
 
 // Ciclocomputador: mapa de rota noturno que também é a navegação do site.
 (function () {
+  var TXT = window.TXT || {};
   var LISTA = [['inicio', 'Largada'], ['bicicreteiro', 'Bicicreteiro'], ['hishare', 'HiShare Pets'], ['labclear', 'LabClear'], ['playgpx', 'PlayGPX'], ['cursaki', 'Cursaki'], ['empresas', 'Empresas'], ['open-source', 'Open source'], ['curriculo', 'Currículo'], ['contato', 'Chegada']];
   var cores = { inicio: '#1d4a3a', bicicreteiro: '#0f5a40', hishare: '#4a3283', labclear: '#173f7a', playgpx: '#0d5238', cursaki: '#1d4b55', empresas: '#3d3320', 'open-source': '#3f2f14', curriculo: '#23294a', contato: '#4a3312' };
-  var paradas = LISTA.map(function (p) { return { id: p[0], nome: p[1], el: document.getElementById(p[0]) }; }).filter(function (p) { return p.el; });
+  var paradas = LISTA.map(function (p, i) { return { id: p[0], nome: (TXT.paradas && TXT.paradas[i]) || p[1], el: document.getElementById(p[0]) }; }).filter(function (p) { return p.el; });
   var painel = document.getElementById('ciclo'), botao = document.getElementById('ciclo-botao'), fundo = document.getElementById('ciclo-fundo'), fechar = document.getElementById('ciclo-fechar');
   var tela = painel.querySelector('.ciclo-tela'), cv = document.getElementById('relevo'), svg = document.getElementById('rota');
   var estrada = svg.querySelector('.estrada'), feita = svg.querySelector('.feita'), caixa = document.getElementById('pinos');
@@ -225,7 +226,8 @@
 
 var copiar = document.getElementById('copiar');
 if (copiar) copiar.addEventListener('click', function () {
-  var ok = function () { copiar.textContent = 'E-mail copiado'; setTimeout(function () { copiar.textContent = 'Copiar e-mail'; }, 2500); };
+  var TXT = window.TXT || {}, rotulo = TXT.copiar || 'Copiar e-mail';
+  var ok = function () { copiar.textContent = TXT.copiado || 'E-mail copiado'; setTimeout(function () { copiar.textContent = rotulo; }, 2500); };
   var selecionar = function () { getSelection().selectAllChildren(document.getElementById('email')); };
   if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('email').textContent).then(ok, selecionar);
   else selecionar();
