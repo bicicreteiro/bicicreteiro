@@ -150,6 +150,7 @@ def main():
                 s = prefixa_relativos(s, '../')
                 s = s.replace('href="../cv/Anderson-Lopes-CV.pdf"', f'href="../cv/Anderson-Lopes-CV{sufixo}"')
                 s = s.replace('href="../cv/"', f'href="../cv/{lang}/"')
+                s = s.replace('src="../cv/previa/pt-', f'src="../cv/previa/{lang}-')
                 s = s.replace(f'<link rel="canonical" href="{SITE}/">', f'<link rel="canonical" href="{SITE}/{lang}/">')
                 s = s.replace(f'<meta property="og:url" content="{SITE}/">', f'<meta property="og:url" content="{SITE}/{lang}/">')
                 destino = os.path.join(raiz, lang, 'index.html')

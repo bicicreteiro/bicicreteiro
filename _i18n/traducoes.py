@@ -370,6 +370,17 @@ T = {
     '. UniÚnica, 2021': ('. UniÚnica, 2021', '. UniÚnica, 2021'),
     '. Estácio, 2016 a 2019': ('. Estácio, 2016 – 2019', '. Estácio, 2016 – 2019'),
     'Português nativo, espanhol fluente, inglês básico a intermediário.': ('Portuguese (native), Spanish (fluent), English (basic to intermediate).', 'Portugués nativo, español fluido, inglés básico a intermedio.'),
+    # ---------- prévia do currículo ----------
+    'Ver currículo': ('View résumé', 'Ver currículum'),
+    'Ver currículo em PDF': ('View résumé (PDF)', 'Ver currículum en PDF'),
+    'Prévia do currículo': ('Résumé preview', 'Vista previa del currículum'),
+    'Baixar PDF': ('Download PDF', 'Descargar PDF'),
+    'Fechar a prévia': ('Close the preview', 'Cerrar la vista previa'),
+    'Página anterior': ('Previous page', 'Página anterior'),
+    'Próxima página': ('Next page', 'Página siguiente'),
+    'Currículo, página 1': ('Résumé, page 1', 'Currículum, página 1'),
+    'Currículo, página 2': ('Résumé, page 2', 'Currículum, página 2'),
+    'Abrir a versão em texto': ('Open the text version', 'Abrir la versión en texto'),
 }
 
 # Textos usados pelo JavaScript (nomes das paradas do mapa e botão de copiar).

@@ -224,6 +224,43 @@
   prepara(); atualiza();
 })();
 
+// Prévia do currículo: os botões de CV abrem as páginas aqui; o PDF fica a um clique em "Baixar PDF".
+(function () {
+  var leitor = document.getElementById('leitor');
+  if (!leitor || typeof leitor.showModal !== 'function') return;
+  var trilho = document.getElementById('leitor-paginas'), contador = document.getElementById('leitor-pagina');
+  var ant = document.getElementById('leitor-ant'), prox = document.getElementById('leitor-prox');
+  var paginas = trilho.querySelectorAll('figure'), total = paginas.length;
+  function atual() { return Math.round(trilho.scrollLeft / Math.max(1, trilho.clientWidth)); }
+  function mostra() {
+    var i = atual();
+    contador.textContent = (i + 1) + ' / ' + total;
+    ant.disabled = i === 0; prox.disabled = i === total - 1;
+  }
+  function vai(i) { trilho.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * trilho.clientWidth, behavior: 'smooth' }); }
+  function abre() {
+    trilho.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
+    document.documentElement.style.overflow = 'hidden';
+    leitor.showModal(); trilho.scrollLeft = 0; mostra(); trilho.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-previa]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault(); abre();
+    });
+  });
+  leitor.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+  document.getElementById('leitor-fechar').addEventListener('click', function () { leitor.close(); });
+  leitor.addEventListener('click', function (e) { if (e.target === leitor) leitor.close(); });
+  ant.addEventListener('click', function () { vai(atual() - 1); });
+  prox.addEventListener('click', function () { vai(atual() + 1); });
+  trilho.addEventListener('scroll', function () { requestAnimationFrame(mostra); }, { passive: true });
+  trilho.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); vai(atual() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); vai(atual() - 1); }
+  });
+})();
+
 var copiar = document.getElementById('copiar');
 if (copiar) copiar.addEventListener('click', function () {
   var TXT = window.TXT || {}, rotulo = TXT.copiar || 'Copiar e-mail';
