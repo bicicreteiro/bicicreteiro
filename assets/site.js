@@ -64,6 +64,7 @@
   var ciclista = document.getElementById('ciclista'), nome = document.getElementById('ciclo-parada'), pct = document.getElementById('ciclo-pct'), barra = document.getElementById('ciclo-progresso');
   var bNome = document.getElementById('botao-parada'), bPct = document.getElementById('botao-pct'), anel = botao.querySelector('.anel');
   var pontos = [], pinos = [], total = 0, larg = 0, alt = 0, atualIdx = -1;
+  var BANDEIRA = ciclista.querySelector('.bandeira').outerHTML;
   var fixo = matchMedia('(min-width: 1280px) and (min-height: 640px)');
 
   function irPara(id) {
@@ -147,10 +148,11 @@
     paradas.forEach(function (p, i) {
       var li = document.createElement('li'), a = document.createElement('a');
       // O nome fica do lado de fora da curva, para não cobrir a rota.
-      a.className = 'pino' + (pontos[i][0] < larg * .5 ? ' dir' : '');
+      var meta = i === paradas.length - 1;
+      a.className = 'pino' + (pontos[i][0] < larg * .5 ? ' dir' : '') + (meta ? ' meta' : '');
       a.href = '#' + p.id;
       a.style.left = pontos[i][0] + 'px'; a.style.top = pontos[i][1] + 'px';
-      a.innerHTML = '<i></i><span></span>'; a.querySelector('span').textContent = p.nome;
+      a.innerHTML = (meta ? BANDEIRA : '<i></i>') + '<span></span>'; a.querySelector('span').textContent = p.nome;
       a.addEventListener('click', function (e) { e.preventDefault(); fecha(false); irPara(p.id); });
       li.appendChild(a); caixa.appendChild(li); pinos.push({ el: a, comp: comp[i] });
     });
@@ -177,11 +179,13 @@
       var q = feita.getPointAtLength(L), q2 = feita.getPointAtLength(Math.min(total, L + 3)), q0 = feita.getPointAtLength(Math.max(0, L - 3));
       ciclista.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)';
       ciclista.classList.toggle('volta', q2.x - q0.x < -0.2);
+      ciclista.classList.toggle('chegou', st.fim);
       pinos.forEach(function (p) { p.el.classList.toggle('passou', p.comp <= L + 1); });
       geral = L / total;
     }
     var porc = Math.round(Math.min(1, geral) * 100) + '%';
     pct.textContent = bPct.textContent = porc; barra.style.width = porc;
+    painel.classList.toggle('chegou', st.fim); botao.classList.toggle('chegou', st.fim);
     anel.style.setProperty('--p', Math.round(Math.min(1, geral) * 100));
     if (i !== atualIdx) {
       atualIdx = i;

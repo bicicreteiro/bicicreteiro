@@ -175,7 +175,7 @@ h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
 /* Ciclocomputador: mapa de rota noturno que também é a navegação.
    Telas largas: painel fixo à direita. Telas menores: botão no canto e o mapa abre como painel deslizante. */
 .ciclo { position: fixed; z-index: 45; display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 30px; background: #0b0d14; border: 1px solid #353b52; box-shadow: 0 24px 50px -18px rgb(0 0 0 / .8), inset 0 0 0 5px #161a26; user-select: none; -webkit-user-select: none; }
-.ciclo-topo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 4px 6px 0 8px; }
+.ciclo-topo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px; padding: 4px 6px 0 8px; }
 .ciclo-rot { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--suave); }
 .ciclo-topo b { font: 700 1.05rem/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ciclo-pct { font: 700 1rem/1 var(--display); color: var(--farol); font-variant-numeric: tabular-nums; }
@@ -206,6 +206,29 @@ h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
 .ciclo-cv:hover { background: #ffd08f; }
 .ciclo-botao { display: none; }
 .ciclo-fundo { position: fixed; inset: 0; z-index: 44; background: rgb(5 6 10 / .6); }
+
+/* Bandeira de chegada */
+.bandeira { display: block; overflow: visible; }
+.bandeira .mastro { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.bandeira .branco { fill: #f1f0ec; }
+.bandeira .preto { fill: #14161f; }
+.bandeira .pano { transform-box: fill-box; transform-origin: left center; }
+.ciclista > .bandeira { position: absolute; left: 32px; bottom: 20px; width: 28px; height: 33px; color: #f1f0ec; transform: scale(0); transform-origin: 3px 26px; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.ciclista.chegou > .bandeira { transform: scale(1); }
+.ciclista.chegou.volta > .bandeira { left: -12px; }
+.ciclista.chegou .pano, .ciclo-botao.chegou .anel .pano { animation: tremula .8s ease-in-out infinite alternate; }
+@keyframes tremula { from { transform: skewY(-7deg) scaleX(.94); } to { transform: skewY(6deg) scaleX(1); } }
+.pino.meta i { display: none; }
+.pino.meta .bandeira { width: 20px; height: 24px; color: #8b93ad; flex: none; margin: -12px 0 0; }
+.pino.meta { transform: translate(-8px, -50%); }
+.pino.meta.dir { transform: translate(calc(-100% + 8px), -50%); }
+.pino.meta.passou .bandeira { color: var(--farol); }
+.meta-topo { display: none; }
+.meta-topo .bandeira { width: 18px; height: 21px; color: var(--farol); }
+.ciclo.chegou .meta-topo { display: block; }
+.anel > .bandeira { display: none; position: relative; width: 24px; height: 28px; color: var(--farol); }
+.ciclo-botao.chegou .anel > .bandeira { display: block; }
+.ciclo-botao.chegou .anel > .bike { display: none; }
 
 @media (min-width: 1280px) and (min-height: 640px) {
   body { padding-right: 300px; padding-bottom: 0; }

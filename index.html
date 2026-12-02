@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..700&display=swap">
-  <link rel="stylesheet" href="assets/site.css?v=bcbc12b4">
+  <link rel="stylesheet" href="assets/site.css?v=ef30fa55">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Anderson Lopes","jobTitle":"Engenheiro de software sênior","url":"https://andersontech.site/","image":"https://andersontech.site/assets/anderson.webp","sameAs":["https://www.linkedin.com/in/anderson-lopes-457a01103/","https://github.com/andersonvieiragomeslopes"]}
   </script>
@@ -284,20 +284,20 @@
 </footer>
 
 <button class="ciclo-botao" id="ciclo-botao" type="button" aria-controls="ciclo" aria-expanded="false" aria-label="Abrir o mapa de navegação">
-  <span class="anel" aria-hidden="true"><svg class="bike" viewBox="0 0 32 20" aria-hidden="true"><circle cx="7" cy="13.5" r="5.2"/><circle cx="25" cy="13.5" r="5.2"/><path d="M7 13.5h6.5L11 6.2M7 13.5 11 6.2h10.2l-7.7 7.3M21.2 6.2 25 13.5M21.2 6.2l-1-3h3.3M9.4 6.2h3.6"/><circle class="pedal" cx="13.5" cy="13.5" r="1.4"/></svg></span><span class="ciclo-botao-txt"><b id="botao-parada">Largada</b><span id="botao-pct">0%</span></span>
+  <span class="anel" aria-hidden="true"><svg class="bandeira" viewBox="0 0 24 28" aria-hidden="true"><path class="mastro" d="M3.5 1.5V27"/><g class="pano"><rect class="branco" x="4" y="2" width="18" height="12"/><g class="preto"><rect x="4" y="2" width="3" height="3"/><rect x="10" y="2" width="3" height="3"/><rect x="16" y="2" width="3" height="3"/><rect x="7" y="5" width="3" height="3"/><rect x="13" y="5" width="3" height="3"/><rect x="19" y="5" width="3" height="3"/><rect x="4" y="8" width="3" height="3"/><rect x="10" y="8" width="3" height="3"/><rect x="16" y="8" width="3" height="3"/><rect x="7" y="11" width="3" height="3"/><rect x="13" y="11" width="3" height="3"/><rect x="19" y="11" width="3" height="3"/></g></g></svg><svg class="bike" viewBox="0 0 32 20" aria-hidden="true"><circle cx="7" cy="13.5" r="5.2"/><circle cx="25" cy="13.5" r="5.2"/><path d="M7 13.5h6.5L11 6.2M7 13.5 11 6.2h10.2l-7.7 7.3M21.2 6.2 25 13.5M21.2 6.2l-1-3h3.3M9.4 6.2h3.6"/><circle class="pedal" cx="13.5" cy="13.5" r="1.4"/></svg></span><span class="ciclo-botao-txt"><b id="botao-parada">Largada</b><span id="botao-pct">0%</span></span>
 </button>
 <div class="ciclo-fundo" id="ciclo-fundo" hidden></div>
 <nav class="ciclo" id="ciclo" aria-label="Mapa de navegação">
-  <div class="ciclo-topo"><span class="ciclo-rot">Rota</span><b id="ciclo-parada">Largada</b><span id="ciclo-pct" class="ciclo-pct">0%</span><button class="ciclo-fechar" id="ciclo-fechar" type="button" aria-label="Fechar o mapa">&times;</button></div>
+  <div class="ciclo-topo"><span class="ciclo-rot">Rota</span><b id="ciclo-parada">Largada</b><span id="ciclo-pct" class="ciclo-pct">0%</span><span class="meta-topo" aria-hidden="true"><svg class="bandeira" viewBox="0 0 24 28" aria-hidden="true"><path class="mastro" d="M3.5 1.5V27"/><g class="pano"><rect class="branco" x="4" y="2" width="18" height="12"/><g class="preto"><rect x="4" y="2" width="3" height="3"/><rect x="10" y="2" width="3" height="3"/><rect x="16" y="2" width="3" height="3"/><rect x="7" y="5" width="3" height="3"/><rect x="13" y="5" width="3" height="3"/><rect x="19" y="5" width="3" height="3"/><rect x="4" y="8" width="3" height="3"/><rect x="10" y="8" width="3" height="3"/><rect x="16" y="8" width="3" height="3"/><rect x="7" y="11" width="3" height="3"/><rect x="13" y="11" width="3" height="3"/><rect x="19" y="11" width="3" height="3"/></g></g></svg></span><button class="ciclo-fechar" id="ciclo-fechar" type="button" aria-label="Fechar o mapa">&times;</button></div>
   <div class="ciclo-tela">
     <canvas id="relevo" aria-hidden="true"></canvas>
     <svg id="rota" preserveAspectRatio="none" aria-hidden="true"><path class="estrada"/><path class="feita"/></svg>
     <ol id="pinos"></ol>
-    <div class="ciclista" id="ciclista" aria-hidden="true"><svg class="bike" viewBox="0 0 32 20" aria-hidden="true"><circle cx="7" cy="13.5" r="5.2"/><circle cx="25" cy="13.5" r="5.2"/><path d="M7 13.5h6.5L11 6.2M7 13.5 11 6.2h10.2l-7.7 7.3M21.2 6.2 25 13.5M21.2 6.2l-1-3h3.3M9.4 6.2h3.6"/><circle class="pedal" cx="13.5" cy="13.5" r="1.4"/></svg></div>
+    <div class="ciclista" id="ciclista" aria-hidden="true"><svg class="bandeira" viewBox="0 0 24 28" aria-hidden="true"><path class="mastro" d="M3.5 1.5V27"/><g class="pano"><rect class="branco" x="4" y="2" width="18" height="12"/><g class="preto"><rect x="4" y="2" width="3" height="3"/><rect x="10" y="2" width="3" height="3"/><rect x="16" y="2" width="3" height="3"/><rect x="7" y="5" width="3" height="3"/><rect x="13" y="5" width="3" height="3"/><rect x="19" y="5" width="3" height="3"/><rect x="4" y="8" width="3" height="3"/><rect x="10" y="8" width="3" height="3"/><rect x="16" y="8" width="3" height="3"/><rect x="7" y="11" width="3" height="3"/><rect x="13" y="11" width="3" height="3"/><rect x="19" y="11" width="3" height="3"/></g></g></svg><svg class="bike" viewBox="0 0 32 20" aria-hidden="true"><circle cx="7" cy="13.5" r="5.2"/><circle cx="25" cy="13.5" r="5.2"/><path d="M7 13.5h6.5L11 6.2M7 13.5 11 6.2h10.2l-7.7 7.3M21.2 6.2 25 13.5M21.2 6.2l-1-3h3.3M9.4 6.2h3.6"/><circle class="pedal" cx="13.5" cy="13.5" r="1.4"/></svg></div>
   </div>
   <div class="ciclo-barra" aria-hidden="true"><i id="ciclo-progresso"></i></div>
   <a class="ciclo-cv" href="cv/Anderson-Lopes-CV.pdf" download>Currículo em PDF</a>
 </nav>
-<script src="assets/site.js?v=bcbc12b4" defer></script>
+<script src="assets/site.js?v=ef30fa55" defer></script>
 </body>
 </html>
