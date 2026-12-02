@@ -53,51 +53,31 @@
   passos.forEach(function (p) { obs.observe(p); });
 })();
 
-// Dock: marca o trecho atual, muda a luz de fundo e leva aos cartões empilhados.
+// Ciclocomputador: mapa de rota noturno que também é a navegação do site.
 (function () {
+  var LISTA = [['inicio', 'Largada'], ['bicicreteiro', 'Bicicreteiro'], ['hishare', 'HiShare Pets'], ['labclear', 'LabClear'], ['playgpx', 'PlayGPX'], ['cursaki', 'Cursaki'], ['empresas', 'Empresas'], ['open-source', 'Open source'], ['curriculo', 'Currículo'], ['contato', 'Chegada']];
   var cores = { inicio: '#1d4a3a', bicicreteiro: '#0f5a40', hishare: '#4a3283', labclear: '#173f7a', playgpx: '#0d5238', cursaki: '#1d4b55', empresas: '#3d3320', 'open-source': '#3f2f14', curriculo: '#23294a', contato: '#4a3312' };
-  var links = {}, secs = [];
-  document.querySelectorAll('.dock a').forEach(function (a) {
-    var id = a.hash.slice(1), s = document.getElementById(id);
-    if (!s) return;
-    links[id] = a; secs.push(s);
-    a.addEventListener('click', function (e) {
-      if (!s.classList.contains('cartao') || getComputedStyle(s).position !== 'sticky') return;
-      // Cartão grudado não tem posição própria: soma a altura dos anteriores para achar onde ele encaixa.
-      e.preventDefault();
-      var y = s.parentNode.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(s.parentNode).paddingTop);
-      for (var p = s.parentNode.firstElementChild; p !== s; p = p.nextElementSibling) y += p.offsetHeight + parseFloat(getComputedStyle(s.parentNode).rowGap);
-      scrollTo({ top: y - parseFloat(getComputedStyle(s).top) + 1 });
-      history.replaceState(null, '', '#' + id);
-    });
-  });
-  var antigo = null;
-  function atualiza() {
-    var meio = innerHeight * 0.5, novo = secs[0];
-    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= meio) novo = s; });
-    if (novo === antigo) return;
-    antigo = novo;
-    Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
-    links[novo.id].setAttribute('aria-current', 'true');
-    document.documentElement.style.setProperty('--glow', cores[novo.id]);
-  }
-  var pedido = false;
-  addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(function () { pedido = false; atualiza(); }); } }, { passive: true });
-  addEventListener('resize', atualiza);
-  atualiza();
-})();
-
-// Ciclocomputador: relevo noturno gerado com semente fixa e rota que avança com a leitura.
-(function () {
-  var painel = document.querySelector('.ciclo');
-  if (!painel) return;
-  var paradas = Array.prototype.map.call(document.querySelectorAll('.dock a'), function (a) {
-    return { id: a.hash.slice(1), nome: a.getAttribute('aria-label') === 'Início' ? 'Largada' : (a.getAttribute('aria-label') === 'Contato' ? 'Chegada' : a.getAttribute('aria-label')), link: a, el: document.getElementById(a.hash.slice(1)) };
-  }).filter(function (p) { return p.el; });
+  var paradas = LISTA.map(function (p) { return { id: p[0], nome: p[1], el: document.getElementById(p[0]) }; }).filter(function (p) { return p.el; });
+  var painel = document.getElementById('ciclo'), botao = document.getElementById('ciclo-botao'), fundo = document.getElementById('ciclo-fundo'), fechar = document.getElementById('ciclo-fechar');
   var tela = painel.querySelector('.ciclo-tela'), cv = document.getElementById('relevo'), svg = document.getElementById('rota');
   var estrada = svg.querySelector('.estrada'), feita = svg.querySelector('.feita'), caixa = document.getElementById('pinos');
   var ciclista = document.getElementById('ciclista'), nome = document.getElementById('ciclo-parada'), pct = document.getElementById('ciclo-pct'), barra = document.getElementById('ciclo-progresso');
-  var pontos = [], pinos = [], total = 0, larg = 0, alt = 0;
+  var bNome = document.getElementById('botao-parada'), bPct = document.getElementById('botao-pct'), anel = botao.querySelector('.anel');
+  var pontos = [], pinos = [], total = 0, larg = 0, alt = 0, atualIdx = -1;
+  var fixo = matchMedia('(min-width: 1280px) and (min-height: 640px)');
+
+  function irPara(id) {
+    var s = document.getElementById(id);
+    if (s.classList.contains('cartao') && getComputedStyle(s).position === 'sticky') {
+      // Cartão grudado não tem posição própria: soma a altura dos anteriores para achar onde ele encaixa.
+      var pai = s.parentNode, y = pai.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(pai).paddingTop);
+      for (var p = pai.firstElementChild; p !== s; p = p.nextElementSibling) y += p.offsetHeight + parseFloat(getComputedStyle(pai).rowGap);
+      scrollTo({ top: y - parseFloat(getComputedStyle(s).top) + 1 });
+    } else {
+      s.scrollIntoView();
+    }
+    history.replaceState(null, '', '#' + id);
+  }
 
   function ruido(seed) {
     var p = [], i; for (i = 0; i < 256; i++) p[i] = i;
@@ -147,7 +127,7 @@
   function rota() {
     pontos = paradas.map(function (p, i) {
       var t = paradas.length > 1 ? i / (paradas.length - 1) : 0;
-      return [larg * (i % 2 ? .7 : .3) + Math.sin(i * 1.7) * larg * .05, alt * (.06 + t * .88)];
+      return [larg * (i % 2 ? .6 : .4) + Math.sin(i * 1.7) * larg * .03, alt * (.06 + t * .88)];
     });
     var d = 'M' + pontos[0][0] + ' ' + pontos[0][1];
     for (var i = 0; i < pontos.length - 1; i++) {
@@ -163,22 +143,20 @@
       if (Math.hypot(q.x - pontos[alvo][0], q.y - pontos[alvo][1]) < 5 || k === am) { comp[alvo] = L; alvo++; }
     }
     while (comp.length < pontos.length) comp.push(total);
-    caixa.innerHTML = ''; pinos = [];
+    caixa.innerHTML = ''; pinos = []; atualIdx = -1;
     paradas.forEach(function (p, i) {
-      var a = document.createElement('a');
-      a.className = 'pino' + (pontos[i][0] > larg * .5 ? ' dir' : '');
-      a.href = '#' + p.id; a.tabIndex = -1;
+      var li = document.createElement('li'), a = document.createElement('a');
+      // O nome fica do lado de fora da curva, para não cobrir a rota.
+      a.className = 'pino' + (pontos[i][0] < larg * .5 ? ' dir' : '');
+      a.href = '#' + p.id;
       a.style.left = pontos[i][0] + 'px'; a.style.top = pontos[i][1] + 'px';
       a.innerHTML = '<i></i><span></span>'; a.querySelector('span').textContent = p.nome;
-      // Usa o mesmo caminho da dock, que já sabe chegar aos cartões empilhados.
-      a.addEventListener('click', function (e) { e.preventDefault(); p.link.click(); });
-      caixa.appendChild(a); pinos.push({ el: a, comp: comp[i] });
+      a.addEventListener('click', function (e) { e.preventDefault(); fecha(false); irPara(p.id); });
+      li.appendChild(a); caixa.appendChild(li); pinos.push({ el: a, comp: comp[i] });
     });
   }
 
-  function atualiza() {
-    if (!pinos.length) return;
-    // No topo da página a rota começa em 0%; o ponto de leitura desce até o meio da tela conforme se rola.
+  function progresso() {
     var meio = Math.min(innerHeight * .5, scrollY), i = 0, frac = 0;
     for (var k = 0; k < paradas.length; k++) if (paradas[k].el.getBoundingClientRect().top <= meio) i = k;
     var prox = paradas[i + 1];
@@ -187,24 +165,58 @@
       frac = Math.min(1, Math.max(0, (meio - ini) / Math.max(1, fim - ini)));
     }
     var doc = document.documentElement, fimPag = scrollY + innerHeight >= doc.scrollHeight - 4;
-    var a = pinos[i].comp, b = (pinos[i + 1] || pinos[i]).comp, L = fimPag ? total : a + (b - a) * frac;
-    feita.style.strokeDashoffset = total - L;
-    var q = feita.getPointAtLength(L);
-    ciclista.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)';
-    pinos.forEach(function (p, k) { p.el.classList.toggle('passou', p.comp <= L + 1); p.el.classList.toggle('aqui', k === (fimPag ? pinos.length - 1 : i)); });
-    var porc = Math.round(L / total * 100);
-    nome.textContent = paradas[fimPag ? paradas.length - 1 : i].nome; pct.textContent = porc + '%'; barra.style.width = porc + '%';
+    return { i: fimPag ? paradas.length - 1 : i, frac: frac, fim: fimPag };
+  }
+
+  function atualiza() {
+    var st = progresso(), i = st.i;
+    var geral = (i + st.frac) / Math.max(1, paradas.length - 1);
+    if (pinos.length) {
+      var a = pinos[i].comp, b = (pinos[i + 1] || pinos[i]).comp, L = st.fim ? total : a + (b - a) * st.frac;
+      feita.style.strokeDashoffset = total - L;
+      var q = feita.getPointAtLength(L), q2 = feita.getPointAtLength(Math.min(total, L + 3)), q0 = feita.getPointAtLength(Math.max(0, L - 3));
+      ciclista.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)';
+      ciclista.classList.toggle('volta', q2.x - q0.x < -0.2);
+      pinos.forEach(function (p) { p.el.classList.toggle('passou', p.comp <= L + 1); });
+      geral = L / total;
+    }
+    var porc = Math.round(Math.min(1, geral) * 100) + '%';
+    pct.textContent = bPct.textContent = porc; barra.style.width = porc;
+    anel.style.setProperty('--p', Math.round(Math.min(1, geral) * 100));
+    if (i !== atualIdx) {
+      atualIdx = i;
+      nome.textContent = bNome.textContent = paradas[i].nome;
+      pinos.forEach(function (p, k) { if (k === i) p.el.setAttribute('aria-current', 'location'); else p.el.removeAttribute('aria-current'); });
+      document.documentElement.style.setProperty('--glow', cores[paradas[i].id]);
+    }
   }
 
   function prepara() {
-    if (getComputedStyle(painel).display === 'none') { pinos = []; return; }
     larg = tela.clientWidth; alt = tela.clientHeight;
+    if (!larg || !alt) return;
     relevo(); rota(); atualiza();
   }
+
+  // Celular e telas menores: o botão abre o mapa num painel deslizante.
+  function abre() {
+    painel.classList.add('aberto'); fundo.hidden = false; botao.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(function () { prepara(); var at = caixa.querySelector('[aria-current]') || caixa.querySelector('a'); if (at) at.focus({ preventScroll: true }); });
+  }
+  function fecha(devolveFoco) {
+    if (!painel.classList.contains('aberto')) return;
+    painel.classList.remove('aberto'); fundo.hidden = true; botao.setAttribute('aria-expanded', 'false');
+    if (devolveFoco) botao.focus();
+  }
+  botao.addEventListener('click', function () { painel.classList.contains('aberto') ? fecha(true) : abre(); });
+  fechar.addEventListener('click', function () { fecha(true); });
+  fundo.addEventListener('click', function () { fecha(true); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(true); });
+  (fixo.addEventListener ? fixo.addEventListener.bind(fixo, 'change') : fixo.addListener.bind(fixo))(function () { fecha(false); prepara(); });
+
   var pedido = false;
   addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(function () { pedido = false; atualiza(); }); } }, { passive: true });
   var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(prepara, 150); });
-  prepara();
+  prepara(); atualiza();
 })();
 
 var copiar = document.getElementById('copiar');

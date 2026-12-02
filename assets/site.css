@@ -1,4 +1,4 @@
-/* Layout: o site se comporta como um celular à noite. Carrossel de aparelhos, dock fixa com os apps,
+/* Layout: o site se comporta como um celular à noite. Carrossel de aparelhos, mapa de rota como navegação,
    cartões empilhados como no alternador de apps e uma luz de fundo que assume a cor do trecho atual. */
 @property --glow { syntax: "<color>"; inherits: true; initial-value: #24443a; }
 :root {
@@ -17,7 +17,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; transition: --glow .9s ease; }
-body { margin: 0; background: var(--noite); color: var(--texto); font: 400 1.0625rem/1.58 var(--corpo); -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: 96px; }
+body { margin: 0; background: var(--noite); color: var(--texto); font: 400 1.0625rem/1.58 var(--corpo); -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: 92px; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -170,50 +170,61 @@ h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
 .email a { text-underline-offset: 7px; text-decoration-color: var(--farol); overflow-wrap: anywhere; }
 .legal { display: flex; flex-wrap: wrap; gap: 4px 28px; justify-content: space-between; margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--borda); color: var(--suave); font-size: .9rem; }
 
-/* dock */
-.dock { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 40; display: flex; gap: 9px; align-items: flex-end; padding: 9px; border-radius: 24px; background: rgb(30 34 49 / .86); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border: 1px solid rgb(255 255 255 / .16); box-shadow: 0 18px 40px -12px rgb(0 0 0 / .7); max-width: calc(100vw - 20px); }
-.dock a { position: relative; flex: 0 1 48px; width: 48px; aspect-ratio: 1; min-width: 0; text-decoration: none; transition: transform .2s cubic-bezier(.2, .8, .2, 1.2); transform-origin: bottom; border-radius: 13px; }
-.dock img, .dock .gl { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 13px; }
-.dock .gl { background: #363c54; color: #fff; }
-.dock .gl svg { width: 52%; height: 52%; fill: currentColor; }
-.dock a:first-child .gl { background: #0f1119; }
-.dock a:first-child .gl svg { width: 70%; fill: none; }
-.dock a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--farol); }
-.dica { position: absolute; left: 50%; bottom: calc(100% + 14px); transform: translateX(-50%); padding: 5px 11px; border-radius: 9px; background: var(--texto); color: var(--noite); font: 600 .86rem/1.3 var(--corpo); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; }
-@media (hover: hover) {
-  .dock a:hover { transform: scale(1.3) translateY(-3px); z-index: 2; }
-  .dock a:hover .dica { opacity: 1; visibility: visible; transform: translateX(-50%) scale(.8); }
-}
-.dock a:focus-visible .dica { opacity: 1; visibility: visible; }
 
-/* Ciclocomputador: o mapa de rota da opção 4 no tema noturno. Fica à direita em telas largas. */
-.ciclo { display: none; }
+
+/* Ciclocomputador: mapa de rota noturno que também é a navegação.
+   Telas largas: painel fixo à direita. Telas menores: botão no canto e o mapa abre como painel deslizante. */
+.ciclo { position: fixed; z-index: 45; display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 30px; background: #0b0d14; border: 1px solid #353b52; box-shadow: 0 24px 50px -18px rgb(0 0 0 / .8), inset 0 0 0 5px #161a26; user-select: none; -webkit-user-select: none; }
+.ciclo-topo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 4px 6px 0 8px; }
+.ciclo-rot { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--suave); }
+.ciclo-topo b { font: 700 1.05rem/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ciclo-pct { font: 700 1rem/1 var(--display); color: var(--farol); font-variant-numeric: tabular-nums; }
+.ciclo-fechar { display: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borda); background: rgb(255 255 255 / .06); color: var(--texto); font: 400 1.5rem/1 var(--corpo); cursor: pointer; padding: 0 0 3px; }
+.ciclo-tela { position: relative; flex: 1; min-height: 0; border-radius: 20px; overflow: hidden; background: #121624; }
+.ciclo-tela canvas, #rota { position: absolute; inset: 0; width: 100%; height: 100%; }
+#rota { overflow: visible; }
+#rota .estrada { fill: none; stroke: rgb(255 255 255 / .13); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+#rota .feita { fill: none; stroke: var(--farol); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgb(255 180 84 / .7)); }
+#pinos { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.pino { position: absolute; transform: translate(-12px, -50%); display: flex; align-items: center; gap: 6px; padding: 6px; text-decoration: none; color: var(--texto); border-radius: 10px; }
+.pino i { width: 12px; height: 12px; border-radius: 50%; background: #121624; border: 3px solid #8b93ad; flex: none; transition: background-color .2s, border-color .2s, transform .2s; }
+.pino span { padding: 2px 8px; border-radius: 6px; background: rgb(24 27 39 / .92); font: 600 .76rem/1.3 var(--corpo); white-space: nowrap; color: #c9cee0; }
+.pino.dir { flex-direction: row-reverse; transform: translate(calc(-100% + 12px), -50%); }
+.pino.passou i { background: var(--farol); border-color: var(--farol); }
+.pino[aria-current] i { transform: scale(1.3); border-color: #fff; background: var(--farol); }
+.pino[aria-current] span { background: var(--farol); color: #1a1205; }
+.pino:hover span, .pino:focus-visible span { background: var(--texto); color: var(--noite); }
+.pino:focus-visible { outline-offset: 0; }
+.bike { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bike .pedal { fill: currentColor; stroke: none; }
+.ciclista { position: absolute; left: 0; top: 0; width: 46px; height: 32px; margin: -16px 0 0 -23px; border-radius: 16px; background: var(--farol); color: #1a1205; display: grid; place-items: center; box-shadow: 0 0 0 4px rgb(255 180 84 / .22), 0 0 22px 6px rgb(255 180 84 / .45); pointer-events: none; z-index: 2; }
+.ciclista .bike { width: 34px; height: 22px; transition: transform .25s; }
+.ciclista.volta .bike { transform: scaleX(-1); }
+.ciclo-barra { height: 5px; border-radius: 3px; background: #262b3d; overflow: hidden; margin: 0 6px; }
+.ciclo-barra i { display: block; height: 100%; width: 0; background: var(--farol); }
+.ciclo-cv { display: block; text-align: center; padding: 10px; border-radius: 14px; background: var(--farol); color: #1a1205; font-weight: 700; text-decoration: none; }
+.ciclo-cv:hover { background: #ffd08f; }
+.ciclo-botao { display: none; }
+.ciclo-fundo { position: fixed; inset: 0; z-index: 44; background: rgb(5 6 10 / .6); }
+
 @media (min-width: 1280px) and (min-height: 640px) {
-  body { padding-right: 300px; }
+  body { padding-right: 300px; padding-bottom: 0; }
   .abertura, .bici, .pilha, .bloco { --calha: max(28px, calc((100vw - 300px - 1120px) / 2)); }
-  .ciclo { position: fixed; z-index: 35; right: 20px; top: 20px; bottom: 104px; width: 260px; display: flex; flex-direction: column; border-radius: 30px; background: #0b0d14; border: 1px solid #353b52; box-shadow: 0 24px 50px -18px rgb(0 0 0 / .8), inset 0 0 0 5px #161a26; padding: 12px; gap: 10px; user-select: none; -webkit-user-select: none; }
-  .ciclo-topo { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 8px; padding: 4px 8px 0; }
-  .ciclo-rot { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--suave); }
-  .ciclo-topo b { font: 700 1.05rem/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ciclo-pct { font: 700 1rem/1 var(--display); color: var(--farol); font-variant-numeric: tabular-nums; }
-  .ciclo-tela { position: relative; flex: 1; border-radius: 20px; overflow: hidden; background: #121624; }
-  .ciclo-tela canvas, #rota { position: absolute; inset: 0; width: 100%; height: 100%; }
-  #rota { overflow: visible; }
-  #rota .estrada { fill: none; stroke: rgb(255 255 255 / .13); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-  #rota .feita { fill: none; stroke: var(--farol); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgb(255 180 84 / .7)); }
-  .pino { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; text-decoration: none; color: var(--texto); }
-  .pino i { width: 12px; height: 12px; border-radius: 50%; background: #121624; border: 3px solid #8b93ad; flex: none; transition: background-color .2s, border-color .2s, transform .2s; }
-  .pino span { padding: 2px 7px; border-radius: 6px; background: rgb(24 27 39 / .9); font: 600 .74rem/1.3 var(--corpo); white-space: nowrap; color: #c9cee0; }
-  .pino.dir { flex-direction: row-reverse; }
-  .pino.passou i { background: var(--farol); border-color: var(--farol); }
-  .pino.aqui i { transform: scale(1.3); border-color: #fff; background: var(--farol); }
-  .pino.aqui span { background: var(--farol); color: #1a1205; }
-  .pino:hover span { background: var(--texto); color: var(--noite); }
-  .ciclista { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--farol); display: grid; place-items: center; box-shadow: 0 0 0 5px rgb(255 180 84 / .22), 0 0 22px 6px rgb(255 180 84 / .45); pointer-events: none; }
-  .ciclista svg { width: 19px; height: 19px; fill: none; stroke: #1a1205; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .ciclo-barra { height: 5px; border-radius: 3px; background: #262b3d; overflow: hidden; margin: 0 6px 4px; }
-  .ciclo-barra i { display: block; height: 100%; width: 0; background: var(--farol); }
-  .dock { left: calc(50% - 150px); }
+  .ciclo { right: 20px; top: 20px; bottom: 20px; width: 260px; }
+  .ciclo-fundo { display: none; }
+}
+@media not ((min-width: 1280px) and (min-height: 640px)) {
+  .ciclo-botao { position: fixed; z-index: 43; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 28px); padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid #3a4057; background: rgb(14 16 24 / .94); color: var(--texto); font: 400 .95rem/1.15 var(--corpo); text-align: left; cursor: pointer; box-shadow: 0 16px 34px -12px rgb(0 0 0 / .8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .anel { --p: 0; position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: conic-gradient(var(--farol) calc(var(--p) * 1%), #2a3044 0); flex: none; }
+  .anel::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #0e1018; }
+  .anel .bike { position: relative; width: 30px; height: 20px; color: var(--farol); }
+  .ciclo-botao-txt { display: grid; min-width: 0; }
+  .ciclo-botao-txt b { font: 700 1rem/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ciclo-botao-txt span { color: var(--farol); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ciclo { right: 10px; left: auto; bottom: 10px; width: min(380px, calc(100vw - 20px)); height: min(600px, calc(100svh - 20px)); transform: translateY(calc(100% + 24px)); visibility: hidden; transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s .3s; }
+  .ciclo.aberto { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .ciclo-fechar { display: block; }
+  .pino span { font-size: .84rem; }
 }
 
 @media (max-height: 700px), (max-width: 980px) {
@@ -258,8 +269,6 @@ h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
   .peca-fones .fone img { border-radius: 14px; }
   .cartao-vis { height: 300px; }
   .cartao-vis.web { height: 250px; }
-  .dock { gap: 5px; padding: 7px; border-radius: 18px; }
-  .dock a, .dock img, .dock .gl { border-radius: 9px; }
   .bici-topo h2 { font-size: clamp(2.4rem, 14vw, 4.4rem); }
 }
 @media (prefers-reduced-motion: reduce) {
