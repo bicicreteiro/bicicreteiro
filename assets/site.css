@@ -130,6 +130,10 @@ h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
 .peca.simples > .icones { display: flex !important; }
 .peca-fones { display: flex; gap: 16px; justify-content: flex-end; margin: 0 0 -96px; }
 .peca-fones .fone { flex: 0 1 190px; --tela: 410 / 915; border-radius: 26px; }
+.peca-fones .fone img { aspect-ratio: var(--tela); }
+.desk { margin-top: 18px; border-radius: 14px; overflow: hidden; border: 1px solid var(--borda); background: #fff; }
+.desk figcaption { padding: 8px 12px; font-size: .9rem; color: var(--suave); background: var(--placa-2); }
+.peca .icones { margin-bottom: 4px; }
 .peca-fones .fone img { border-radius: 21px; }
 .icones { display: flex; gap: 10px; margin-bottom: 8px; }
 .icones img { width: 60px; height: 60px; border-radius: 15px; }
