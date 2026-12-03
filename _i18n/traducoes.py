@@ -381,6 +381,21 @@ T = {
     'Currículo, página 1': ('Résumé, page 1', 'Currículum, página 1'),
     'Currículo, página 2': ('Résumé, page 2', 'Currículum, página 2'),
     'Abrir a versão em texto': ('Open the text version', 'Abrir la versión en texto'),
+    # ---------- Codificarte / ONROPE ----------
+    'dez/2025 a fev/2026': ('Dec 2025 – Feb 2026', 'dic. 2025 – feb. 2026'),
+    'App da ONROPE, empresa de inspeção e reparação de pás eólicas, para a gestão de parques eólicos. Quem está no terreno faz o check-in na turbina, registra o estado dos equipamentos, fotos e vídeos, e o backoffice acompanha as ocorrências em tempo real. Trabalhei no app pela Codificarte, software house de Portugal.': (
+        "ONROPE's app for wind farm management. ONROPE inspects and repairs wind turbine blades. Field technicians check in at the turbine and log equipment status, photos and videos, and the back office follows incidents in real time. I worked on the app through Codificarte, a software house in Portugal.",
+        'App de ONROPE, empresa de inspección y reparación de palas eólicas, para la gestión de parques eólicos. Quien está en el terreno hace el check-in en la turbina, registra el estado de los equipos, fotos y videos, y el backoffice sigue las incidencias en tiempo real. Trabajé en la app a través de Codificarte, software house de Portugal.'),
+    'Disponível só para Android. Imagens do Google Play.': ('Android only. Images from Google Play.', 'Disponible solo para Android. Imágenes de Google Play.'),
+    'ONROPE Operation: início com clima do parque, vento e atalhos para foto e vídeo': ('ONROPE Operation: home with wind farm weather and photo and video shortcuts', 'ONROPE Operation: inicio con el clima del parque, viento y accesos a foto y video'),
+    'ONROPE Operation: check-in na turbina com estado dos equipamentos': ('ONROPE Operation: turbine check-in with equipment status', 'ONROPE Operation: check-in en la turbina con el estado de los equipos'),
+    'App ONROPE Operation para gestão de parques eólicos, com check-in de técnicos, fotos, vídeo e ocorrências em tempo real com o backoffice.': (
+        'ONROPE Operation app for wind farm management, with technician check-in, photos, video and real-time incidents shared with the back office.',
+        'App ONROPE Operation para la gestión de parques eólicos, con check-in de técnicos, fotos, video e incidencias en tiempo real con el backoffice.'),
+    'Engenheiro de software, Codificarte (Portugal)': ('Software engineer, Codificarte (Portugal)', 'Ingeniero de software, Codificarte (Portugal)'),
+    'App Android para gestão de parques eólicos da ONROPE: check-in de técnicos na turbina, estado dos equipamentos, fotos, vídeo e ocorrências em tempo real com o backoffice. App:': (
+        "Android app for ONROPE's wind farm management: technician check-in at the turbine, equipment status, photos, video and real-time incidents shared with the back office. App:",
+        'App Android para la gestión de parques eólicos de ONROPE: check-in de técnicos en la turbina, estado de los equipos, fotos, video e incidencias en tiempo real con el backoffice. App:'),
 }
 
 # Textos usados pelo JavaScript (nomes das paradas do mapa e botão de copiar).
